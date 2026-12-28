@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ganesh Sports</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login"><form id="loginForm"><div class="brand">Ganesh <b>Sports</b></div><span>Log in to shop</span>
+<label>Email<input id="le" type="email" required autocomplete="username"></label>
+<label>Password<input id="lp" type="password" required minlength="6" autocomplete="current-password"></label>
+<button class="pri">Log in</button><small>New here? Your first login sets your password on this device. Do not reuse a password from your email or bank.</small></form></div>
+<header><div class="wrap">
+ <a class="brand" href="#home">Ganesh <b>Sports</b></a>
+ <input id="q" type="search" placeholder="Search bats, balls, rackets" aria-label="Search products">
+ <button class="pri" data-act="sell" id="sellBtn" hidden>Sell</button>
+ <button data-act="owner" id="ownBtn" hidden>Buyer orders (0)</button>
+ <button data-act="orders" id="myBtn">My orders</button>
+ <button data-act="bank" id="bankBtn" hidden>Bank details</button>
+ <button data-act="logout">Log out</button>
+ <button class="dark" data-act="cart">Cart (<span id="cartN">0</span>)</button>
+</div></header>
+<main class="wrap">
+ <div id="notice" role="alert" hidden></div>
+ <section class="hero" id="homePage">
+  <div><h1>Play bigger.<br>Gear up today.</h1><p>Equipment for every ground, court and gym.</p>
+   <button data-act="shop">Shop now</button></div>
+  <div id="heroArt"></div>
+ </section>
+ <div id="shopPage" hidden>
+ <button data-act="home" class="back">← Home</button>
+ <div class="filter"><button class="dark" data-act="filter" id="filterBtn" aria-expanded="false" aria-controls="rail">Filter</button><nav class="rail" id="rail" aria-label="Choose a sport" hidden></nav></div>
+ <div class="tools">
+  <label>Sort by<select id="sort"><option value="new">Newest first</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label>
+  <label>Maximum price (₹)<input id="max" type="number" min="0" placeholder="Any price"></label>
+  <label>Availability<select id="stock"><option value="">All products</option><option value="1">In stock only</option></select></label>
+  <span id="count"></span>
+ </div>
+ <div class="grid" id="grid"><div class="empty">Loading products…</div></div>
+</div>
+</main>
+<footer><div class="wrap"><b>Ganesh Sports</b> · Pay by cash, card or Google Pay (UPI).</div></footer>
+<dialog id="dlg"><button class="x" data-act="close">Close</button><div id="body"></div></dialog>
+<p id="toast" role="status" hidden></p>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
